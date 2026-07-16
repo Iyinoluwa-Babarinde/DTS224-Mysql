@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUSMMS - Covenant University Shopping Mall Management System</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="app-container">
+
+        <!-- ================= AUTHENTICATION VIEW ================= -->
+        <div id="login-view" class="login-container">
+            <!-- Left Hero Panel -->
+            <div class="login-hero">
+                <div class="hero-logo-row">
+                    <div class="logo-circle">
+                        <i data-lucide="store" class="hero-logo-icon"></i>
+                    </div>
+                    <div>
+                        <h2 class="hero-title">Covenant University</h2>
+                        <p class="hero-subtitle">Shopping Mall</p>
+                    </div>
+                </div>
+                <div class="hero-main-text">
+                    <h1>Smarter inventory for CU shopping mall.</h1>
+                    <p>Track stock, manage staff, and unlock insights across every section of your store.</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat-card">
+                        <h3>12k+</h3>
+                        <p>SKUs tracked</p>
+                    </div>
+                    <div class="hero-stat-card">
+                        <h3>98%</h3>
+                        <p>Stock accuracy</p>
+                    </div>
+                    <div class="hero-stat-card">
+                        <h3>24/7</h3>
+                        <p>Live alerts</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Login Form Panel -->
+            <div class="login-form-panel">
+                <div class="login-form-card">
+                    <h2>Welcome back</h2>
+                    <p class="login-form-subtitle">Sign in to your inventory dashboard</p>
+
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <div class="input-icon-wrapper">
+                                <i data-lucide="mail" class="input-icon"></i>
+                                <input type="email" id="login-email" placeholder="admin@cusmms.edu.ng" required value="admin@cusmms.edu.ng">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <div class="input-icon-wrapper">
+                                <i data-lucide="lock" class="input-icon"></i>
+                                <input type="password" id="login-password" placeholder="••••••••" required value="admin123">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="remember-me" checked> Remember me
+                            </label>
+                            <a href="#" class="forgot-password-link" id="forgot-password">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+                    </form>
+                    
+                    <p class="demo-notice">Demo credentials are pre-filled. Click sign in to continue.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= MAIN DASHBOARD BOARD VIEW ================= -->
+        <div id="main-dashboard-view" class="app-layout hidden">
+            
+            <!-- LEFT SIDEBAR -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo-circle">
+                        <i data-lucide="shopping-bag" class="sidebar-logo-icon"></i>
+                    </div>
+                    <div>
+                        <h2>CUSMMS</h2>
+                        <p>COVENANT UNIVERSITY</p>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-group">
+                        <span class="nav-group-title">Overview</span>
+                        <a href="#" class="nav-item active" data-target="dashboard">
+                            <i data-lucide="layout-dashboard"></i> Dashboard
+                        </a>
+                        <a href="#" class="nav-item" data-target="inventory">
+                            <i data-lucide="boxes"></i> Inventory
+                        </a>
+                        <a href="#" class="nav-item" data-target="sections">
+                            <i data-lucide="grid"></i> Sections
+                        </a>
+                        <a href="#" class="nav-item" data-target="reports">
+                            <i data-lucide="bar-chart-3"></i> Reports
+                        </a>
+                    </div>
+
+                    <div class="nav-group">
+                        <span class="nav-group-title">Products</span>
+                        <a href="#" class="nav-item" data-target="products-all">
+                            <i data-lucide="package"></i> All Products
+                        </a>
+                        <a href="#" class="nav-item" data-target="products-food">
+                            <i data-lucide="apple"></i> Food Products
+                        </a>
+                        <a href="#" class="nav-item" data-target="products-nonfood">
+                            <i data-lucide="sparkles"></i> Non-Food Products
+                        </a>
+                    </div>
+
+                    <div class="nav-group">
+                        <span class="nav-group-title">People</span>
+                        <a href="#" class="nav-item" data-target="staff-all">
+                            <i data-lucide="users"></i> Staff Management
+                        </a>
+                        <a href="#" class="nav-item" data-target="staff-admins">
+                            <i data-lucide="shield-check"></i> Admin Management
+                        </a>
+                        <a href="#" class="nav-item" data-target="staff-attendants">
+                            <i data-lucide="contact"></i> Sales Attendants
+                        </a>
+                    </div>
+
+                    <div class="nav-group">
+                        <span class="nav-group-title">Account</span>
+                        <a href="#" class="nav-item" data-target="profile">
+                            <i data-lucide="user"></i> Profile
+                        </a>
+                        <a href="#" class="nav-item" data-target="settings">
+                            <i data-lucide="settings"></i> Settings
+                        </a>
+                    </div>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button class="theme-toggle-btn" id="theme-toggle">
+                        <i data-lucide="moon" class="dark-icon"></i>
+                        <i data-lucide="sun" class="light-icon hidden"></i>
+                        <span>Dark Mode</span>
+                    </button>
+                    <button class="logout-btn" id="logout-button">
+                        <i data-lucide="log-out"></i> Logout
+                    </button>
+                </div>
+            </aside>
+
+            <!-- RIGHT MAIN PANEL -->
+            <main class="main-panel">
+                
+                <!-- TOP BAR HEADER -->
+                <header class="topbar">
+                    <!-- Global Search -->
+                    <div class="search-wrapper">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="global-search" placeholder="Search products, staff, sections...">
+                    </div>
+
+                    <div class="topbar-actions">
+                        <!-- Notifications -->
+                        <div class="notification-dropdown-wrapper">
+                            <button class="icon-btn" id="notification-bell">
+                                <i data-lucide="bell"></i>
+                                <span class="notification-badge hidden" id="notification-badge-count">0</span>
+                            </button>
+                            <div class="notification-menu hidden" id="notification-menu">
+                                <h3>Notifications</h3>
+                                <div class="notification-list" id="notification-list">
+                                    <div class="notification-empty">No alerts yet.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Profile Badge -->
+                        <div class="user-badge" id="header-profile-link">
+                            <div class="user-initials" id="header-user-avatar">OA</div>
+                            <div class="user-meta">
+                                <h4 id="header-user-name">Olumide A.</h4>
+                                <span id="header-user-role">Admin</span>
+                            </div>
+                            <button class="icon-btn-small" id="header-logout">
+                                <i data-lucide="log-out" style="width: 16px; height: 16px;"></i>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- VIEWS AREA -->
+                <div class="view-content">
+
+                    <!-- ================= VIEW: DASHBOARD ================= -->
+                    <section id="view-dashboard" class="content-view">
+                        <div class="view-header">
+                            <div>
+                                <h1>Dashboard</h1>
+                                <p>CUSMMS Executive Statistics and Trend Analysis</p>
+                            </div>
+                            <div class="date-display" id="dashboard-date">June 23, 2026</div>
+                        </div>
+
+                        <!-- Statistics Grid -->
+                        <div class="stats-grid">
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon-wrapper purple"><i data-lucide="package"></i></div>
+                                <div>
+                                    <span class="stat-label">Total Products</span>
+                                    <h2 class="stat-value" id="stat-products">0</h2>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon-wrapper blue"><i data-lucide="boxes"></i></div>
+                                <div>
+                                    <span class="stat-label">Total Inventory</span>
+                                    <h2 class="stat-value" id="stat-inventory">0</h2>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon-wrapper orange"><i data-lucide="dollar-sign"></i></div>
+                                <div>
+                                    <span class="stat-label">Inventory Value</span>
+                                    <h2 class="stat-value" id="stat-value">₦0.00</h2>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon-wrapper green"><i data-lucide="users"></i></div>
+                                <div>
+                                    <span class="stat-label">Total Staff</span>
+                                    <h2 class="stat-value" id="stat-staff">0</h2>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon-wrapper red"><i data-lucide="alert-triangle"></i></div>
+                                <div>
+                                    <span class="stat-label">Low Stock Items</span>
+                                    <h2 class="stat-value" id="stat-low-stock">0</h2>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon-wrapper teal"><i data-lucide="apple"></i></div>
+                                <div>
+                                    <span class="stat-label">Food Items</span>
+                                    <h2 class="stat-value" id="stat-food">0</h2>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon-wrapper indigo"><i data-lucide="sparkles"></i></div>
+                                <div>
+                                    <span class="stat-label">Non-Food Items</span>
+                                    <h2 class="stat-value" id="stat-non-food">0</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Grid -->
+                        <div class="charts-grid">
+                            <div class="chart-card glass-card">
+                                <h3>Inventory Value Trend (₦)</h3>
+                                <div class="chart-container">
+                                    <canvas id="trendChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-card glass-card">
+                                <h3>Product Category Distribution</h3>
+                                <div class="chart-container">
+                                    <canvas id="categoryChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alerts & Activities -->
+                        <div class="alerts-activities-grid">
+                            <!-- Low Stock Alerts -->
+                            <div class="widget-card glass-card">
+                                <div class="widget-header">
+                                    <h3>Low Stock Alerts</h3>
+                                    <span class="badge badge-error" id="widget-low-stock-count">0</span>
+                                </div>
+                                <div class="widget-content" id="widget-low-stock-list">
+                                    <div class="empty-state">No low stock items.</div>
+                                </div>
+                            </div>
+
+                            <!-- Expiry Alerts -->
+                            <div class="widget-card glass-card">
+                                <div class="widget-header">
+                                    <h3>Food Expiry Warnings</h3>
+                                    <span class="badge badge-warning" id="widget-expiry-count">0</span>
+                                </div>
+                                <div class="widget-content" id="widget-expiry-list">
+                                    <div class="empty-state">No expiring items.</div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="widget-card glass-card">
+                                <div class="widget-header">
+                                    <h3>Recent System Activity</h3>
+                                    <i data-lucide="clock" style="width: 18px; color: var(--text-secondary)"></i>
+                                </div>
+                                <div class="widget-content" id="widget-activity-list">
+                                    <div class="empty-state">No recent activities.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <!-- ================= VIEW: INVENTORY ================= -->
+                    <section id="view-inventory" class="content-view hidden">
+                        <div class="view-header">
+                            <div>
+                                <h1>Inventory Management</h1>
+                                <p>Real-time physical counts, reservations, and reorder levels</p>
+                            </div>
+                        </div>
+
+                        <!-- Search and Controls -->
+                        <div class="table-controls-card glass-card">
+                            <div class="search-wrapper-small">
+                                <i data-lucide="search" class="search-icon"></i>
+                                <input type="text" id="inventory-search" placeholder="Search inventory by product name...">
+                            </div>
+                        </div>
+
+                        <!-- Inventory Table Card -->
+                        <div class="table-card glass-card">
+                            <table id="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>Inventory ID</th>
+                                        <th>Product Name</th>
+                                        <th>Total Qty</th>
+                                        <th>Reserved Stock</th>
+                                        <th>Stock Available</th>
+                                        <th>Reorder Level</th>
+                                        <th>Status</th>
+                                        <th>Last Updated</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+
+                    <!-- ================= VIEW: SECTIONS ================= -->
+                    <section id="view-sections" class="content-view hidden">
+                        <div class="view-header">
+                            <div>
+                                <h1>Section Management</h1>
+                                <p>Map and organize products into physical departments and aisles</p>
+                            </div>
+                            <button class="btn btn-primary" id="btn-add-section">
+                                <i data-lucide="plus"></i> Create Section
+                            </button>
+                        </div>
+
+                        <!-- Sections Cards Grid -->
+                        <div class="sections-grid" id="sections-container">
+                            <!-- Dynamic Section Cards -->
+                        </div>
+                    </section>
+
+
+                    <!-- ================= VIEW: PRODUCTS (ALL, FOOD, NON-FOOD) ================= -->
+                    <section id="view-products" class="content-view hidden">
+                        <div class="view-header">
+                            <div>
+                                <h1 id="products-view-title">Product Catalog</h1>
+                                <p id="products-view-desc">Browse, add, and adjust CUSMMS products</p>
+                            </div>
+                            <div class="view-header-buttons">
+                                <button class="btn btn-secondary" id="btn-bulk-upload">
+                                    <i data-lucide="upload"></i> Bulk Upload
+                                </button>
+                                <button class="btn btn-primary" id="btn-add-product">
+                                    <i data-lucide="plus"></i> Add Product
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search and Filters -->
+                        <div class="table-controls-card glass-card">
+                            <div class="filter-row">
+                                <div class="search-wrapper-small">
+                                    <i data-lucide="search" class="search-icon"></i>
+                                    <input type="text" id="products-search" placeholder="Search by name or product ID...">
+                                </div>
+                                <div class="filter-group">
+                                    <label for="filter-product-category">Category:</label>
+                                    <select id="filter-product-category">
+                                        <option value="">All Categories</option>
+                                        <option value="Food">Food Products Only</option>
+                                        <option value="Non-Food">Non-Food Products Only</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Products Table -->
+                        <div class="table-card glass-card">
+                            <table id="products-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product ID</th>
+                                        <th>Product Name</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Qty Available</th>
+                                        <th id="th-extra-col-1">Storage / Material</th>
+                                        <th id="th-extra-col-2">Expiry / Warranty</th>
+                                        <th>Date Updated</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+
+                    <!-- ================= VIEW: STAFF (ALL, ADMINS, ATTENDANTS) ================= -->
+                    <section id="view-staff" class="content-view hidden">
+                        <div class="view-header">
+                            <div id="staff-header-text">
+                                <h1 id="staff-view-title">Staff Management</h1>
+                                <p id="staff-view-desc">View and manage staff roles, contact information, and statuses</p>
+                            </div>
+                            <button class="btn btn-primary" id="btn-add-staff">
+                                <i data-lucide="plus"></i> Add Staff
+                            </button>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="table-controls-card glass-card">
+                            <div class="filter-row">
+                                <div class="search-wrapper-small">
+                                    <i data-lucide="search" class="search-icon"></i>
+                                    <input type="text" id="staff-search" placeholder="Search by name, email, ID...">
+                                </div>
+                                <div class="filter-group">
+                                    <label for="filter-staff-role">Role:</label>
+                                    <select id="filter-staff-role">
+                                        <option value="">All Roles</option>
+                                        <option value="Admin">Administrators</option>
+                                        <option value="Sales Attendant">Sales Attendants</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label for="filter-staff-status">Status:</label>
+                                    <select id="filter-staff-status">
+                                        <option value="">All Statuses</option>
+                                        <option value="Active">Active</option>
+                                        <option value="On Leave">On Leave</option>
+                                        <option value="Inactive">Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Staff Table -->
+                        <div class="table-card glass-card">
+                            <table id="staff-table">
+                                <thead>
+                                    <tr>
+                                        <th>Staff</th>
+                                        <th>Role</th>
+                                        <th>Contact</th>
+                                        <th id="th-staff-assigned-label">Section / Shift</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+
+                    <!-- ================= VIEW: REPORTS ================= -->
+                    <section id="view-reports" class="content-view hidden">
+                        <div class="view-header">
+                            <div>
+                                <h1>Reports & Analytics</h1>
+                                <p>Generate audit documentation and export CSV/Excel sheets</p>
+                            </div>
+                        </div>
+
+                        <div class="reports-grid">
+                            <!-- Left Card: Choose Report -->
+                            <div class="glass-card report-panel-card">
+                                <h3>Select Report Category</h3>
+                                <div class="report-buttons">
+                                    <button class="report-selector active" data-report="products">
+                                        <i data-lucide="package"></i>
+                                        <div>
+                                            <h4>Product Catalog Report</h4>
+                                            <p>All items, pricing, custom properties, and update dates.</p>
+                                        </div>
+                                    </button>
+                                    <button class="report-selector" data-report="inventory">
+                                        <i data-lucide="boxes"></i>
+                                        <div>
+                                            <h4>Inventory Stock Valuation</h4>
+                                            <p>Stock counts, availability, reorder numbers, and dates.</p>
+                                        </div>
+                                    </button>
+                                    <button class="report-selector" data-report="staff">
+                                        <i data-lucide="users"></i>
+                                        <div>
+                                            <h4>Staff & Schedule Summary</h4>
+                                            <p>Complete directory, shifts, sections, and roles.</p>
+                                        </div>
+                                    </button>
+                                    <button class="report-selector" data-report="sections">
+                                        <i data-lucide="grid"></i>
+                                        <div>
+                                            <h4>Shopping Mall Sections Map</h4>
+                                            <p>List of sections, locations, and personnel staffing levels.</p>
+                                        </div>
+                                    </button>
+                                    <button class="report-selector" data-report="low-stock">
+                                        <i data-lucide="alert-triangle"></i>
+                                        <div>
+                                            <h4>Critical Low Stock Logs</h4>
+                                            <p>Only items below safety reorder threshold.</p>
+                                        </div>
+                                    </button>
+                                    <button class="report-selector" data-report="expiry">
+                                        <i data-lucide="calendar"></i>
+                                        <div>
+                                            <h4>Food Expiry Tracking Report</h4>
+                                            <p>Food products sorted by closest expiration date.</p>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Right Card: Report Details & Export -->
+                            <div class="glass-card report-preview-card">
+                                <div class="preview-header">
+                                    <h3 id="report-preview-title">Product Catalog Preview</h3>
+                                    <div class="export-actions-row">
+                                        <select id="export-format">
+                                            <option value="csv">CSV (Excel Compatible)</option>
+                                            <option value="json">JSON Format</option>
+                                            <option value="pdf">Print PDF (Report Mode)</option>
+                                        </select>
+                                        <button class="btn btn-primary" id="btn-export-download">
+                                            <i data-lucide="download"></i> Export Data
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="report-table-wrapper">
+                                    <table id="report-preview-table">
+                                        <thead>
+                                            <!-- Dynamic -->
+                                        </thead>
+                                        <tbody>
+                                            <!-- Dynamic -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <!-- ================= VIEW: PROFILE ================= -->
+                    <section id="view-profile" class="content-view hidden">
+                        <div class="view-header">
+                            <div>
+                                <h1>User Profile</h1>
+                                <p>Your personal information and account details</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-layout">
+                            <!-- Left Avatar Card -->
+                            <div class="profile-avatar-card glass-card">
+                                <div class="profile-avatar-circle" id="profile-card-avatar">OA</div>
+                                <h2 id="profile-card-name">Olumide Adetayo</h2>
+                                <span class="badge badge-purple" id="profile-card-badge">System Administrator</span>
+                                
+                                <div class="profile-contact-list">
+                                    <div class="contact-item">
+                                        <i data-lucide="mail"></i>
+                                        <span id="profile-card-email">olumide@market.io</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i data-lucide="phone"></i>
+                                        <span id="profile-card-phone">+234 803 111 2222</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i data-lucide="map-pin"></i>
+                                        <span>Lagos, Nigeria</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i data-lucide="calendar"></i>
+                                        <span id="profile-card-joined">Joined March 2024</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Form Card -->
+                            <div class="profile-form-card glass-card">
+                                <h3>Edit Profile</h3>
+                                <form id="profile-edit-form">
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label for="profile-firstname">First name</label>
+                                            <input type="text" id="profile-firstname" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="profile-lastname">Last name</label>
+                                            <input type="text" id="profile-lastname" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label for="profile-email">Email</label>
+                                            <input type="email" id="profile-email" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="profile-phone">Phone</label>
+                                            <input type="text" id="profile-phone" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="profile-address">Address</label>
+                                        <input type="text" id="profile-address" value="14 Allen Avenue, Ikeja, Lagos">
+                                    </div>
+
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label for="profile-role">Role</label>
+                                            <input type="text" id="profile-role" disabled>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="profile-empid">Employee ID</label>
+                                            <input type="text" id="profile-empid" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="profile-password">Change Password (leave empty to keep current)</label>
+                                        <input type="password" id="profile-password" placeholder="New Password">
+                                    </div>
+
+                                    <div class="form-buttons-row">
+                                        <button type="button" class="btn btn-secondary" id="btn-cancel-profile">Cancel</button>
+                                        <button type="submit" class="btn btn-primary">Save changes</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <!-- ================= VIEW: SETTINGS ================= -->
+                    <section id="view-settings" class="content-view hidden">
+                        <div class="view-header">
+                            <div>
+                                <h1>Settings</h1>
+                                <p>Manage system preferences, notifications and security</p>
+                            </div>
+                        </div>
+
+                        <div class="settings-grid">
+                            <!-- Store Information -->
+                            <div class="settings-card glass-card">
+                                <h3>Store Information</h3>
+                                <p class="settings-desc">Basic details displayed across the system</p>
+                                
+                                <div class="form-group">
+                                    <label>Store name</label>
+                                    <input type="text" id="setting-store-name" value="Covenant University Shopping Mall">
+                                </div>
+                                <div class="form-group">
+                                    <label>Currency</label>
+                                    <select id="setting-currency">
+                                        <option value="NGN">Nigerian Naira (₦)</option>
+                                        <option value="USD">US Dollar ($)</option>
+                                        <option value="GBP">British Pound (£)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Timezone</label>
+                                    <select id="setting-timezone">
+                                        <option value="WAT">West Africa (WAT)</option>
+                                        <option value="GMT">Greenwich Mean Time (GMT)</option>
+                                        <option value="EST">Eastern Standard Time (EST)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Notifications -->
+                            <div class="settings-card glass-card">
+                                <h3>Notifications</h3>
+                                <p class="settings-desc">Choose what triggers alerts</p>
+
+                                <div class="switch-row">
+                                    <div>
+                                        <label class="switch-title">Low stock alerts</label>
+                                        <p class="switch-desc">Notify when items hit reorder level</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="setting-alert-low" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="switch-row">
+                                    <div>
+                                        <label class="switch-title">Daily sales summary</label>
+                                        <p class="switch-desc">Email summary every evening</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="setting-alert-daily" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="switch-row">
+                                    <div>
+                                        <label class="switch-title">New staff sign-ups</label>
+                                        <p class="switch-desc">Notify when admins add new staff</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="setting-alert-staff">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="switch-row">
+                                    <div>
+                                        <label class="switch-title">Expiry warnings</label>
+                                        <p class="switch-desc">Alert before perishables expire</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="setting-alert-expiry" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Security -->
+                            <div class="settings-card glass-card full-width">
+                                <h3>Security</h3>
+                                <p class="settings-desc">Password and account security</p>
+
+                                <form id="settings-password-form">
+                                    <div class="form-row-3">
+                                        <div class="form-group">
+                                            <label>Current password</label>
+                                            <input type="password" id="setting-current-pass" placeholder="••••••••">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>New password</label>
+                                            <input type="password" id="setting-new-pass" placeholder="••••••••">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Confirm new password</label>
+                                            <input type="password" id="setting-confirm-pass" placeholder="••••••••">
+                                        </div>
+                                    </div>
+
+                                    <div class="switch-row" style="margin-top: 15px;">
+                                        <div>
+                                            <label class="switch-title">Two-factor authentication</label>
+                                            <p class="switch-desc">Add an extra layer of protection to your account</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="setting-2fa">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="form-buttons-row">
+                                        <button type="button" class="btn btn-secondary">Cancel</button>
+                                        <button type="submit" class="btn btn-primary">Save settings</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Modal Background Backdrop -->
+    <div id="modal-backdrop" class="modal-backdrop hidden"></div>
+
+    <!-- 1. Modal: Product Form (Add & Edit) -->
+    <div id="modal-product" class="modal-card hidden">
+        <div class="modal-header">
+            <h3 id="product-modal-title">Add Product</h3>
+            <button class="close-btn" onclick="closeModal('modal-product')"><i data-lucide="x"></i></button>
+        </div>
+        <form id="product-form">
+            <input type="hidden" id="prod-id-field">
+            <div class="form-group">
+                <label for="prod-name">Product Name</label>
+                <input type="text" id="prod-name" required>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label for="prod-category">Category</label>
+                    <select id="prod-category" required>
+                        <option value="Food">Food</option>
+                        <option value="Non-Food">Non-Food</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="prod-price">Price (₦)</label>
+                    <input type="number" step="0.01" id="prod-price" required min="0">
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label for="prod-quantity">Quantity Available</label>
+                    <input type="number" id="prod-quantity" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="prod-reorder">Reorder Level</label>
+                    <input type="number" id="prod-reorder" value="5" min="0">
+                </div>
+            </div>
+
+            <!-- Food Specific Fields -->
+            <div id="food-specific-fields" class="form-group">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="prod-expiry">Expiry Date</label>
+                        <input type="date" id="prod-expiry">
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-storage">Storage Condition</label>
+                        <input type="text" id="prod-storage" placeholder="e.g. Refrigerated (2-4°C)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Non-Food Specific Fields -->
+            <div id="non-specific-fields" class="form-group hidden">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="prod-material">Material Type</label>
+                        <input type="text" id="prod-material" placeholder="e.g. Cotton, Plastic, Electronic">
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-warranty">Warranty Period</label>
+                        <input type="text" id="prod-warranty" placeholder="e.g. 1 Year, 6 Months">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Save Product</button>
+        </form>
+    </div>
+
+    <!-- 2. Modal: Staff Form (Add & Edit) -->
+    <div id="modal-staff" class="modal-card hidden">
+        <div class="modal-header">
+            <h3 id="staff-modal-title">Add Staff</h3>
+            <button class="close-btn" onclick="closeModal('modal-staff')"><i data-lucide="x"></i></button>
+        </div>
+        <form id="staff-form">
+            <input type="hidden" id="staff-id-field">
+            
+            <div class="form-group">
+                <label for="staff-name">Full Name</label>
+                <input type="text" id="staff-name" required>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label for="staff-email">Email Address</label>
+                    <input type="email" id="staff-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="staff-phone">Phone Number</label>
+                    <input type="text" id="staff-phone" required>
+                </div>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label for="staff-role">Role</label>
+                    <select id="staff-role" required>
+                        <option value="Admin">Admin</option>
+                        <option value="Sales Attendant">Sales Attendant</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="staff-status">Status</label>
+                    <select id="staff-status" required>
+                        <option value="Active">Active</option>
+                        <option value="On Leave">On Leave</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" id="staff-password-group">
+                <label for="staff-password">Password</label>
+                <input type="password" id="staff-password" required value="staff123">
+            </div>
+
+            <!-- Admin Specific Fields -->
+            <div id="staff-admin-fields" class="form-group">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="staff-admin-role">Admin Role</label>
+                        <input type="text" id="staff-admin-role" placeholder="e.g. System Administrator" value="System Administrator">
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-access-level">Access Level</label>
+                        <select id="staff-access-level">
+                            <option value="Full Access">Full Access</option>
+                            <option value="Medium Access">Medium Access</option>
+                            <option value="View Only">View Only</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Attendant Specific Fields -->
+            <div id="staff-attendant-fields" class="form-group hidden">
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label for="staff-shift">Shift Schedule</label>
+                        <input type="text" id="staff-shift" placeholder="e.g. Morning Shift" value="Morning Shift (8AM - 4PM)">
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-aisle">Assigned Aisle</label>
+                        <input type="text" id="staff-aisle" placeholder="e.g. Aisle A" value="Aisle A">
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-section">Section</label>
+                        <select id="staff-section">
+                            <!-- Dynamic -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Save Staff Record</button>
+        </form>
+    </div>
+
+    <!-- 3. Modal: Section Form (Add & Edit) -->
+    <div id="modal-section" class="modal-card hidden">
+        <div class="modal-header">
+            <h3 id="section-modal-title">Create Section</h3>
+            <button class="close-btn" onclick="closeModal('modal-section')"><i data-lucide="x"></i></button>
+        </div>
+        <form id="section-form">
+            <input type="hidden" id="section-id-field">
+            <div class="form-group">
+                <label for="section-name">Section Name</label>
+                <input type="text" id="section-name" required placeholder="e.g. Produce, Grocery">
+            </div>
+            <div class="form-group">
+                <label for="section-location">Physical Location</label>
+                <input type="text" id="section-location" required placeholder="e.g. Ground Floor, Wing B">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Section</button>
+        </form>
+    </div>
+
+    <!-- 4. Modal: Adjust Inventory -->
+    <div id="modal-inventory" class="modal-card hidden">
+        <div class="modal-header">
+            <h3>Adjust Stock Levels</h3>
+            <button class="close-btn" onclick="closeModal('modal-inventory')"><i data-lucide="x"></i></button>
+        </div>
+        <form id="inventory-adjust-form">
+            <input type="hidden" id="inv-id-field">
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="inv-prod-name" disabled>
+            </div>
+            <div class="form-row-3">
+                <div class="form-group">
+                    <label for="inv-qty">Total Quantity</label>
+                    <input type="number" id="inv-qty" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="inv-reserved">Reserved Stock</label>
+                    <input type="number" id="inv-reserved" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="inv-reorder">Reorder Threshold</label>
+                    <input type="number" id="inv-reorder" required min="0">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Apply Stock Adjustment</button>
+        </form>
+    </div>
+
+    <!-- 5. Modal: Bulk Upload -->
+    <div id="modal-bulk" class="modal-card hidden">
+        <div class="modal-header">
+            <h3>Bulk Product Upload</h3>
+            <button class="close-btn" onclick="closeModal('modal-bulk')"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body">
+            <p>Paste a list of products in JSON array format to upload them in bulk. See example below:</p>
+            <pre class="code-example">
+[
+  {
+    "ProductName": "Wheat Bread 500g",
+    "Category": "Food",
+    "Price": 600.00,
+    "QuantityAvailable": 40,
+    "ExpiryDate": "2026-09-15",
+    "StorageCondition": "Ambient",
+    "ReorderLevel": 10
+  },
+  {
+    "ProductName": "A4 Paper Bundle",
+    "Category": "Non-Food",
+    "Price": 3500.00,
+    "QuantityAvailable": 15,
+    "MaterialType": "Paper",
+    "WarrantyPeriod": "None",
+    "ReorderLevel": 5
+  }
+]
+            </pre>
+            <div class="form-group">
+                <label for="bulk-json-input">JSON Product Array</label>
+                <textarea id="bulk-json-input" rows="8" placeholder="[{ ... }, { ... }]"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" id="btn-submit-bulk">Process Upload</button>
+        </div>
+    </div>
+
+    <!-- App Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
